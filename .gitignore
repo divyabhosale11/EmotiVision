@@ -1,0 +1,11 @@
+@"
+__pycache__/
+*.pyc
+venv/
+.env
+outputs/
+*.db
+*.h5
+*.keras
+glove*.txt
+"@ | Out-File -Encoding ascii .gitignore*.zip
