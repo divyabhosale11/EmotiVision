@@ -22,20 +22,5 @@ EmotiVision is a web app that takes a story or script, detects the emotion in ea
 | Test accuracy | 0.617 |
 | Macro F1 | 0.524 |
 
-## Setup
-1. Clone the repo and install dependencies:
-   ```
-   pip install -r requirements.txt
-   ```
-2. Download GloVe 6B 100d embeddings (`glove.6B.100d.txt`) and keep it in the project folder.
-3. Train the model:
-   ```
-   python train_emotion.py
-   ```
-4. Run the app:
-   ```
-   python app.py
-   ```
-
 ## Status
 Work in progress. Planned: image-to-text analysis, login / My Projects, real images and voice, reel-style video format.
