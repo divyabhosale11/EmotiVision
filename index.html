@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EmotiVision - AI Video Creator</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Inter,"Segoe UI",Arial,sans-serif;background:#f8f9fc;color:#1f2937}
+nav{display:flex;justify-content:space-between;align-items:center;padding:16px 8%;background:#fff;box-shadow:0 1px 6px rgba(0,0,0,.06);position:sticky;top:0;z-index:5}
+.brand{font-weight:700;color:#5b47d6;font-size:18px}
+nav a{margin-left:22px;font-size:14px;color:#374151;cursor:pointer;text-decoration:none}
+.page{padding:48px 8%;min-height:calc(100vh - 56px)}
+.btn{background:#5b47d6;color:#fff;border:0;padding:11px 22px;border-radius:8px;font-size:15px;cursor:pointer}
+.btn:disabled{opacity:.6;cursor:wait}
+.btn.light{background:#e9e6fb;color:#5b47d6;margin-left:8px}
+h1{font-size:44px;line-height:1.1}h1 span{color:#5b47d6}
+h2{font-size:28px;margin-bottom:6px}.sub{color:#6b7280;font-size:14px;margin-bottom:24px}
+.card{background:#fff;border-radius:14px;box-shadow:0 4px 18px rgba(30,30,60,.07);padding:22px}
+#home .wrap{display:flex;align-items:center;justify-content:space-between;gap:40px;padding-top:40px;flex-wrap:wrap}
+#home p{color:#4b5563;max-width:440px;margin:16px 0 24px;line-height:1.6}
+.hero{width:300px;height:230px;border-radius:24px;background:linear-gradient(135deg,#5b47d6,#8f80f7);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;box-shadow:0 18px 40px rgba(91,71,214,.35)}
+.hero b{font-size:20px;margin-bottom:6px}.hero small{font-size:12px}
+textarea{width:100%;height:170px;border:1px solid #e5e7eb;border-radius:10px;padding:14px;font:inherit;font-size:14px;resize:vertical;background:#f9fafb}
+.up{display:block;border:2px dashed #d1d5db;border-radius:10px;padding:16px;text-align:center;margin:16px 0;font-size:14px;color:#374151;cursor:pointer}
+.up small{display:block;color:#9ca3af;font-size:11px}
+.err{color:#dc2626;font-size:14px;margin:0 0 12px;min-height:18px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px;margin-bottom:24px}
+.grid h4{color:#5b47d6;font-size:15px;margin-bottom:12px}.grid p{font-size:13px;color:#4b5563;line-height:1.5}
+.grid b{display:block;font-size:14px;margin-top:10px}.grid em{font-style:normal;font-size:12px;color:#6b7280}
+.scene{padding:0;overflow:hidden}
+.scene .pic{height:96px;background:linear-gradient(135deg,#ddd8fb,#efeefa);display:flex;align-items:center;justify-content:center;font-size:34px}
+.scene .in{padding:14px 16px 16px}.scene b{font-size:14px;margin-top:0}.scene p{font-size:13px;color:#4b5563;margin:4px 0 10px}
+.tag{display:inline-block;background:#eeebfb;color:#5b47d6;font-size:11px;padding:3px 10px;border-radius:12px}
+.conf{display:inline-block;margin-left:6px;font-size:11px;color:#059669;font-weight:600}
+.alt{font-size:11px;color:#6b7280;margin-top:8px;line-height:1.5}
+.note{font-size:12px;color:#6b7280;margin:-8px 0 18px}
+.center{text-align:center}.gen{max-width:420px;margin:0 auto;text-align:center}
+.bar{height:8px;background:#e5e7eb;border-radius:8px;overflow:hidden;margin:18px 0 12px}
+.bar i{display:block;height:100%;width:0;background:#5b47d6;transition:width .4s}
+.pct{color:#5b47d6;font-weight:600;font-size:13px}.msg{font-size:12px;color:#6b7280;margin-top:6px}
+.vid{max-width:620px;margin:0 auto}
+video{width:100%;border-radius:12px;background:linear-gradient(135deg,#2c2650,#6a5bc4);aspect-ratio:16/9}
+.lab{max-width:720px}
+.lab textarea{height:90px}
+.row{display:flex;align-items:center;gap:10px;margin:6px 0;font-size:13px}
+.row span{width:150px}.row b{width:56px;text-align:right;margin:0;font-size:13px}
+.pb{flex:1;height:10px;background:#eceaf8;border-radius:8px;overflow:hidden}
+.pb i{display:block;height:100%;background:#5b47d6}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<nav><div class="brand">EmotiVision</div><div><a onclick="show('home')">Home</a><a onclick="show('create')">Create Video</a><a onclick="openScenes()">Scenes</a><a onclick="show('lab')">Emotion Lab</a></div></nav>
+
+<section class="page" id="home"><div class="wrap">
+  <div><h1>Turn Your <span>Story</span><br>Into an Emotion-Aware<br>Video</h1>
+  <p>EmotiVision is an AI-powered video creation platform that understands your script, identifies scenes, characters and emotions, and helps create an emotion-aware video.</p>
+  <button class="btn" onclick="show('create')">Start Creating &rarr;</button></div>
+  <div class="hero"><b>🎬 EmotiVision</b><small>Script &rarr; Emotion &rarr; Scene &rarr; Video</small></div>
+</div></section>
+
+<section class="page" id="create" hidden>
+  <h2>Create Your Video</h2><p class="sub">Enter your story or script to begin AI-based analysis.</p>
+  <div class="card">
+    <textarea id="script" placeholder="Enter your script here..."></textarea>
+    <label class="up"><input type="file" id="file" accept=".txt,.docx,.pdf" hidden onchange="fname()">📄 <span id="fn">Upload Script File</span><small>TXT / DOC / PDF</small></label>
+    <div class="err" id="err"></div>
+    <button class="btn" id="abtn" onclick="analyze()">Analyze Script &rarr;</button>
+  </div>
+</section>
+
+<section class="page" id="analysis" hidden>
+  <h2>AI Script Analysis</h2><p class="sub">Initial understanding of your story.</p>
+  <div class="grid">
+    <div class="card"><h4>📖 Story Understanding</h4><p id="a-story"></p></div>
+    <div class="card"><h4>👤 Characters</h4><div id="a-chars"></div></div>
+    <div class="card"><h4>🎭 Emotions</h4><p id="a-emo"></p><p style="margin-top:12px">Emotional progression identified from the narrative.</p><p class="alt" id="a-model"></p></div>
+  </div>
+  <button class="btn" onclick="show('scenes')">View Scene &amp; Emotion Plan &rarr;</button>
+</section>
+
+<section class="page" id="scenes" hidden>
+  <h2>Scene &amp; Emotion Preview</h2><p class="sub">AI-generated scene plan based on the script.</p>
+  <p class="note" id="s-note"></p>
+  <div class="grid" id="s-grid"></div>
+  <button class="btn" onclick="generate()">Generate Video 🎞</button>
+</section>
+
+<section class="page" id="generating" hidden>
+  <h2 class="center" style="margin-bottom:28px">Generating Your Video</h2>
+  <div class="card gen"><h4 style="font-size:17px">🎬 AI Video Generation</h4>
+    <p class="sub" style="margin:8px 0 0;font-size:12px">Creating scenes, characters, emotions and voice...</p>
+    <div class="bar"><i id="bar"></i></div><div class="pct" id="pct">0%</div><div class="msg" id="msg">Starting...</div>
+    <button class="btn" id="back" hidden style="margin-top:16px" onclick="show('scenes')">Back to scenes</button></div>
+</section>
+
+<section class="page" id="ready" hidden>
+  <h2 class="center">Your Video is Ready 🎉</h2><p class="sub center">Emotion-aware video generated from your script.</p>
+  <div class="card vid"><video id="vid" controls></video>
+    <p style="font-weight:600;font-size:14px;margin-top:14px">Generated Video</p>
+    <p class="sub" id="flow" style="margin:2px 0 14px;font-size:12px"></p>
+    <a id="dl"><button class="btn">⬇ Download Video</button></a><button class="btn light" onclick="show('create')">Create Another</button></div>
+</section>
+
+<section class="page" id="lab" hidden>
+  <h2>Emotion Lab</h2><p class="sub">Type any sentence. Our trained BiLSTM model shows the softmax probability of every emotion (all add up to 100%).</p>
+  <div class="card lab">
+    <textarea id="lab-text" placeholder="e.g. She cried alone at night after he left."></textarea>
+    <div class="err" id="lab-err" style="margin-top:10px"></div>
+    <button class="btn" id="lab-btn" onclick="runLab()">Detect Emotion &rarr;</button>
+    <div id="lab-out" style="margin-top:18px"></div>
+  </div>
+</section>
+
+<script>
+const $=id=>document.getElementById(id);
+const EMO={
+  neutral:['😐','Neutral'],joy:['😊','Joy'],happiness:['😊','Happiness'],sadness:['😢','Sadness'],anger:['😠','Anger'],
+  fear:['😨','Fear'],surprise:['😲','Surprise'],disgust:['🤢','Disgust'],love:['😍','Love'],gratitude:['🙏','Gratitude'],
+  admiration:['🤩','Admiration'],amusement:['😄','Amusement'],curiosity:['🤔','Curiosity'],annoyance:['😒','Annoyance'],
+  disappointment:['😞','Disappointment'],excitement:['🎉','Excitement'],confusion:['😕','Confusion']
+};
+const emo=e=>EMO[e]||['🎭',String(e).charAt(0).toUpperCase()+String(e).slice(1)];
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const pc=p=>(p*100).toFixed(0)+'%';
+let PID=null,PLAN=null,T=null;
+function show(id){document.querySelectorAll('.page').forEach(p=>p.hidden=p.id!==id);scrollTo(0,0)}
+function openScenes(){PLAN?show('scenes'):show('create')}
+function fname(){const f=$('file').files[0];$('fn').textContent=f?f.name:'Upload Script File'}
+
+async function analyze(){
+  $('err').textContent='';const fd=new FormData();fd.append('script',$('script').value);
+  if($('file').files[0])fd.append('file',$('file').files[0]);
+  $('abtn').disabled=true;$('abtn').textContent='Analyzing...';
+  try{
+    const r=await fetch('/analyze',{method:'POST',body:fd}),j=await r.json();
+    if(!r.ok){$('err').textContent=j.error;return}
+    PID=j.project_id;PLAN=j;render();show('analysis');
+  }catch(e){$('err').textContent='Cannot reach the server. Is app.py running?'}
+  finally{$('abtn').disabled=false;$('abtn').textContent='Analyze Script →'}
+}
+
+function render(){
+  $('a-story').textContent=PLAN.story;
+  $('a-chars').innerHTML=PLAN.characters.map(c=>`<b>${esc(c.name)}</b><em>${esc(c.role)}</em>`).join('');
+  $('a-emo').textContent=PLAN.progression.map(e=>emo(e)[1]).join(' → ');
+  $('a-model').textContent=PLAN.model?('Detected by: '+PLAN.model):'';
+  $('s-note').textContent=PLAN.model?('Emotions predicted by: '+PLAN.model+'. Percentage = softmax confidence.'):'';
+  $('s-grid').innerHTML=PLAN.scenes.map(s=>{
+    const e=emo(s.emotion);
+    const conf=(s.confidence!=null)?`<span class="conf">${pc(s.confidence)}</span>`:'';
+    const alt=(s.top3&&s.top3.length>1)?`<div class="alt">Top 3: ${s.top3.map(t=>emo(t.emotion)[1]+' '+pc(t.p)).join(' · ')}</div>`:'';
+    return `<div class="card scene"><div class="pic">${e[0]}</div><div class="in"><b>Scene ${s.n}</b><p>${esc(s.description)}</p><span class="tag">${e[0]} ${e[1]}</span>${conf}${alt}</div></div>`;
+  }).join('');
+}
+
+async function runLab(){
+  const t=$('lab-text').value.trim();$('lab-err').textContent='';
+  if(!t){$('lab-err').textContent='Type a sentence first.';return}
+  $('lab-btn').disabled=true;$('lab-btn').textContent='Detecting...';
+  try{
+    const r=await fetch('/predict',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({text:t})}),j=await r.json();
+    if(!r.ok){$('lab-err').textContent=j.error;$('lab-out').innerHTML='';return}
+    $('lab-out').innerHTML=j.all.map(x=>{const e=emo(x.emotion);
+      return `<div class="row"><span>${e[0]} ${e[1]}</span><div class="pb"><i style="width:${(x.p*100).toFixed(1)}%"></i></div><b>${(x.p*100).toFixed(1)}%</b></div>`}).join('');
+  }catch(e){$('lab-err').textContent='Cannot reach the server. Is app.py running?'}
+  finally{$('lab-btn').disabled=false;$('lab-btn').textContent='Detect Emotion →'}
+}
+
+async function generate(){
+  show('generating');$('back').hidden=true;
+  await fetch('/generate/'+PID,{method:'POST'});
+  clearInterval(T);T=setInterval(poll,1000);
+}
+async function poll(){
+  const s=await (await fetch('/status/'+PID)).json();
+  $('bar').style.width=s.progress+'%';$('pct').textContent=s.progress+'%';$('msg').textContent=s.message;
+  if(s.status==='done'){clearInterval(T);
+    $('vid').src='/video/'+PID+'?t='+Date.now();$('dl').href='/video/'+PID+'?download=1';
+    $('flow').textContent='Emotion Flow: '+PLAN.progression.map(e=>emo(e)[1]).join(' → ');show('ready')}
+  if(s.status==='failed'){clearInterval(T);$('back').hidden=false}
+}
+</script>
+</body>
+</html>
